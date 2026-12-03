@@ -28,3 +28,12 @@ jobs:
           git merge upstream/main --no-edit -m "chore: sync upstream"
           git push origin main
           git push origin --tags
+
+      - name: Rebase custom onto main
+        run: |
+          git fetch origin
+          git checkout -B custom origin/custom
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rebase main
+          git push --force-with-lease origin custom
