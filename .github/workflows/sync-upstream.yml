@@ -29,11 +29,11 @@ jobs:
           git push origin main
           git push origin --tags
 
-      - name: Rebase custom onto main
+      - name: Rebase melox-custom onto main
         run: |
           git fetch origin
-          git checkout -B custom origin/custom
+          git checkout -B melox-custom origin/melox-custom
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git rebase main
-          git push --force-with-lease origin custom
+          git push --force-with-lease origin melox-custom
